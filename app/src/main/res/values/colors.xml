@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand palette (matches mawek.pythonanywhere.com) -->
+    <color name="teal_primary">#00695C</color>
+    <color name="teal_dark">#004D40</color>
+    <color name="teal_light">#E0F2F1</color>
+    <color name="amber_accent">#FF8F00</color>
+
+    <!-- Surfaces & ink -->
+    <color name="bg_page">#F4F7F6</color>
+    <color name="white">#FFFFFF</color>
+    <color name="divider">#DCE4E2</color>
+    <color name="text_primary">#1B2A28</color>
+    <color name="text_secondary">#546E6A</color>
+
+    <!-- Category colours (matched to map pin hues) -->
+    <color name="cat_help">#D32F2F</color>
+    <color name="cat_feed">#EF6C00</color>
+    <color name="cat_adopt">#2E7D32</color>
+</resources>

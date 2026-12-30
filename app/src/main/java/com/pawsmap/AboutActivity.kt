@@ -1,37 +1,29 @@
 package com.pawsmap
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
-import android.text.util.Linkify
-import android.widget.ScrollView
-import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.button.MaterialButton
 
 class AboutActivity : AppCompatActivity() {
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        val about = TextView(this).apply {
-            setPadding(48, 48, 48, 48); textSize = 17f
-            text = """PawsMap: Community Stray Animal Map
+        supportActionBar?.title = "About PawsMap"
+        setContentView(R.layout.activity_about)
 
-Group: RCDCS2405B
-Programme Code: ICT602
-
-Developers:
-
-1. MOHAMED ALWEEN BIN AGUS SALIM, 2024642668
-2. MOHAMAD AMIRHAKIM BIN AZHAR, 2024670542 
-3. ZAHIN NOR PATWA BIN ZAKUAN, 2024649372
-4. MUHAMAD ASYHRAF BIN KHAIRUL AZMI, 2024275464
-
-© 2026 PawsMap Team. All rights reserved.
-
-Website:
-https://github.com/mawek28/PawsMap"""
-            Linkify.addLinks(this, Linkify.WEB_URLS)
+        findViewById<MaterialButton>(R.id.btnGitHub).setOnClickListener {
+            openUrl("https://github.com/mawek28/PawsMap")
         }
-        setContentView(ScrollView(this).apply { addView(about) })
     }
+
+    private fun openUrl(url: String) {
+        runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+            .onFailure { Toast.makeText(this, "No browser found to open link", Toast.LENGTH_SHORT).show() }
+    }
+
     override fun onSupportNavigateUp(): Boolean {
         finish()
         return true
